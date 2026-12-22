@@ -1,0 +1,57 @@
+schema_version: 1
+
+context:
+  name: tty-color
+  version: "0.6.0"
+  ruby_min: "3.3"
+
+package:
+  name: rb-tty-color
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 6f9c37ca3a4e2367fb2e6d09722762647d6f455c111f05b59f35730eeb24332a
+
+build:
+  number: 1
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies -n $PREFIX/bin ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/tty-color.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r tty-color -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r tty-color -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/tty-color
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE.txt
+  summary: Terminal color capabilities detection
+  documentation: https://www.rubydoc.info/gems/tty-color
+  repository: https://github.com/piotrmurach/tty-color
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - mxr-conda
+    - conda-forge/ruby
